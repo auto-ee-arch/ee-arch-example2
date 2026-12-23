@@ -63,7 +63,8 @@ arction-cli sync-codeowners . --check
 # Regenerate .github/CODEOWNERS after adding or reassigning entities
 arction-cli sync-codeowners .
 
-# Refresh exported Draft-07 JSON Schemas for VS Code YAML validation
+# Verify or refresh exported Draft-07 JSON Schemas for VS Code YAML validation
+arction-cli export-schema --out-dir .arction/schemas --check
 arction-cli export-schema --out-dir .arction/schemas
 ```
 
