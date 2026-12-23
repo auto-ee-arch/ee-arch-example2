@@ -3,6 +3,43 @@
   "$schema": "http://json-schema.org/draft-07/schema#",
   "additionalProperties": false,
   "definitions": {
+    "CommunicationPort": {
+      "additionalProperties": false,
+      "description": "Physical or logical communication port on a hardware Node or Switch (e.g., ETH0, P1, CAN0, LIN0).",
+      "properties": {
+        "description": {
+          "description": "Optional description of the communication port.",
+          "type": "string"
+        },
+        "id": {
+          "$ref": "#/definitions/SlugId"
+        },
+        "max_bandwidth_mbps": {
+          "description": "Maximum port bandwidth capacity in megabits per second (Mbps).",
+          "minimum": 0.0,
+          "type": "number"
+        },
+        "name": {
+          "description": "Optional short display label for the port (e.g., 'P1', 'ETH0', 'CAN0').",
+          "minLength": 1,
+          "type": "string"
+        },
+        "phy": {
+          "description": "Optional physical-layer standard or speed label (e.g., '100BASE-T1', '100BASE-TX', '1000BASE-T1', '2.5GBASE-T1', '10GBASE-T1').",
+          "minLength": 1,
+          "type": "string"
+        },
+        "technology": {
+          "description": "Communication technology of the port (e.g., ethernet, can_fd, can, lin).",
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
     "ComputePartition": {
       "additionalProperties": false,
       "description": "Isolated compute resource pool inside a Node (e.g., ADAS SoC, Cockpit SoC, or Safety MCU).",
@@ -82,6 +119,7 @@
             "zone_controller",
             "ecu",
             "gateway",
+            "switch",
             "sensor",
             "actuator",
             "pdu"
@@ -97,10 +135,21 @@
           "$ref": "#/definitions/SlugId",
           "description": "Optional explicit Owner Team ID overriding the Domain default_owner."
         },
+        "parent_node": {
+          "$ref": "#/definitions/SlugId",
+          "description": "Optional host Node ID when a switch Node is integrated inside a host ECU (e.g., central_compute, gateway, zone_controller, or ecu)."
+        },
         "partitions": {
           "description": "Optional isolated ComputePartitions hosted inside this Node.",
           "items": {
             "$ref": "#/definitions/ComputePartition"
+          },
+          "type": "array"
+        },
+        "ports": {
+          "description": "Optional declared communication ports on this Node (including spare/unconnected ports).",
+          "items": {
+            "$ref": "#/definitions/CommunicationPort"
           },
           "type": "array"
         },

@@ -13,6 +13,11 @@ nodes:
         power_w: 38.0
       peak:
         power_w: 65.0
+    ports:
+      - id: can0
+        name: CAN0
+        technology: can_fd
+        max_bandwidth_mbps: 5.0
     description: Adaptive matrix LED headlamp assembly controlled over Front CAN-FD.
   - id: node-rear-body-module
     name: Rear Tailgate & Lighting Module
@@ -28,4 +33,9 @@ nodes:
         power_w: 16.0
       peak:
         power_w: 48.0
+    ports:
+      - id: can0
+        name: CAN0
+        technology: can_fd
+        max_bandwidth_mbps: 5.0
     description: Rear exterior lighting, latch, and powered tailgate actuator module on Rear CAN-FD.

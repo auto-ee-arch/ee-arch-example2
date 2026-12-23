@@ -13,4 +13,10 @@ nodes:
         power_w: 28.0
       peak:
         power_w: 42.0
+    ports:
+      - id: eth0
+        name: ETH0
+        technology: ethernet
+        phy: 1000BASE-T1
+        max_bandwidth_mbps: 1000.0
     description: Pillar-to-pillar instrument cluster and infotainment display driven over the Ethernet backbone.

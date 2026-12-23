@@ -17,6 +17,21 @@ nodes:
       cpu_cores: 6.0
       ram_mb: 512.0
       flash_mb: 128.0
+    ports:
+      - id: eth0
+        name: ETH0
+        technology: ethernet
+        phy: 2.5GBASE-T1
+        max_bandwidth_mbps: 2500.0
+      - id: eth1
+        name: ETH1
+        technology: ethernet
+        phy: 1000BASE-T1
+        max_bandwidth_mbps: 1000.0
+      - id: can0
+        name: CAN0
+        technology: can_fd
+        max_bandwidth_mbps: 5.0
     description: Dual-fed 48V Front Zone Controller bridging Front CAN-FD and Front Camera Ethernet to the backbone while distributing 12V eFuse power.
   - id: node-zcu-rear
     name: Rear Zone Controller (ZCU-R)
@@ -36,6 +51,16 @@ nodes:
       cpu_cores: 6.0
       ram_mb: 512.0
       flash_mb: 128.0
+    ports:
+      - id: eth0
+        name: ETH0
+        technology: ethernet
+        phy: 2.5GBASE-T1
+        max_bandwidth_mbps: 2500.0
+      - id: can0
+        name: CAN0
+        technology: can_fd
+        max_bandwidth_mbps: 5.0
     description: Dual-fed 48V Rear Zone Controller bridging Rear CAN-FD to the Ethernet backbone and distributing 12V eFuse power to rear loads.
   - id: node-pdu-primary
     name: Primary 48V Smart PDU
