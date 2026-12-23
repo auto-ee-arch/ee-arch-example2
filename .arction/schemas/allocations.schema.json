@@ -12,7 +12,7 @@
         },
         "function": {
           "$ref": "#/definitions/SlugId",
-          "description": "LogicalFunction ID being deployed."
+          "description": "LogicalFunction ID being allocated."
         },
         "id": {
           "$ref": "#/definitions/SlugId"
@@ -56,16 +56,18 @@
           "description": "Optional explicit Owner Team ID overriding the Domain default_owner."
         },
         "path": {
-          "description": "Ordered sequence of Network and/or Link IDs traversed from producer Node to consumer Node.",
+          "description": "Ordered non-empty sequence of Network and/or Link IDs traversed from producer Node to consumer Node.",
           "items": {
             "$ref": "#/definitions/SlugId"
           },
+          "minItems": 1,
           "type": "array"
         }
       },
       "required": [
         "id",
-        "interface"
+        "interface",
+        "path"
       ],
       "type": "object"
     },
@@ -75,10 +77,10 @@
       "type": "string"
     }
   },
-  "description": "Single-source-of-truth mappings deploying LogicalFunctions to Nodes/ComputePartitions and explicit Interface routes.",
+  "description": "Single-source-of-truth Allocations allocating LogicalFunctions to Nodes/ComputePartitions and explicit Interface routes.",
   "properties": {
     "function_allocations": {
-      "description": "Deployments binding LogicalFunctions to physical Nodes or ComputePartitions.",
+      "description": "Allocations placing LogicalFunctions onto physical Nodes or ComputePartitions.",
       "items": {
         "$ref": "#/definitions/FunctionAllocation"
       },

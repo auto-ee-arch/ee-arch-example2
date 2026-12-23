@@ -47,8 +47,9 @@
           "type": "string"
         },
         "github_team": {
-          "description": "GitHub handle or team slug (e.g., '@org/adas') used for CODEOWNERS and PR notifications.",
+          "description": "GitHub handle or team slug (e.g., '@org/adas') used for CODEOWNERS and PR notifications (must not contain whitespace or '#').",
           "minLength": 1,
+          "pattern": "^[^\\s#]+$",
           "type": "string"
         },
         "id": {

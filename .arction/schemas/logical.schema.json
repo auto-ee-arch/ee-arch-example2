@@ -75,8 +75,8 @@
           "type": "string"
         },
         "overhead_factor": {
-          "description": "Protocol framing overhead multiplier applied to payload_bytes * rate_hz (defaults to 1.0).",
-          "minimum": 0.0,
+          "description": "Protocol framing overhead multiplier (>= 1.0) applied to payload_bytes * rate_hz (defaults to 1.0).",
+          "minimum": 1.0,
           "type": "number"
         },
         "owner": {

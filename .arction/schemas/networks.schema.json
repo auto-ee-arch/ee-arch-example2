@@ -55,7 +55,7 @@
         },
         "network": {
           "$ref": "#/definitions/SlugId",
-          "description": "Attached Network ID for a Node-to-Network link (or underlying fabric for a point-to-point Link)."
+          "description": "Attached Network ID for a Node-to-Network link (or underlying Network for a point-to-point Link)."
         },
         "owner": {
           "$ref": "#/definitions/SlugId",
@@ -102,7 +102,7 @@
           "description": "Optional explicit Owner Team ID overriding the Domain default_owner."
         },
         "technology": {
-          "description": "Bus or fabric technology (e.g., ethernet, automotive_ethernet_10g, can_fd, can, lin).",
+          "description": "Network technology (e.g., ethernet, automotive_ethernet_10g, can_fd, can, lin).",
           "minLength": 1,
           "type": "string"
         }
@@ -129,7 +129,7 @@
       "type": "array"
     },
     "networks": {
-      "description": "Shared communication mediums or switch fabrics carrying routed Interfaces.",
+      "description": "Shared communication mediums or backbones carrying routed Interfaces.",
       "items": {
         "$ref": "#/definitions/Network"
       },
