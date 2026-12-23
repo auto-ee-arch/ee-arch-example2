@@ -21,21 +21,24 @@ Official **Arction** reference **Architecture Project** modeling a realistic **C
 
 ```text
 ee-arch-example2/
-├── arction.yaml                      # Project manifest, PowerModes, and Budget thresholds
-├── teams.yaml                        # Teams (with GitHub handles) and Domains
-├── logical/                          # Domain-owned LogicalFunctions and Interfaces
+├── arction.yaml                  # Project manifest, PowerModes, and Budget thresholds
+├── teams.yaml                    # Teams (with GitHub handles) and Domains
+├── logical/                      # Domain-owned LogicalFunctions and Interfaces
 │   ├── adas.yaml
 │   ├── body.yaml
 │   ├── cockpit.yaml
 │   └── powertrain.yaml
 ├── physical/
-│   ├── nodes/                        # CCU, Zone Controllers, PDUs, sensors, displays, ECUs
-│   ├── networks/                     # 10G Ethernet backbone and Front/Rear CAN-FD buses
-│   └── power/                        # 48V primary/backup rails and 12V cascading eFuses
-├── allocations/                      # FunctionAllocations and explicit InterfaceRoutes
-├── .arction/schemas/                 # Exported Draft-07 JSON Schemas (from arction-cli)
-├── .vscode/settings.json             # VS Code YAML schema bindings for autocomplete & validation
-└── .github/CODEOWNERS                # Auto-generated file-level team ownership rules
+│   ├── nodes/                    # CCU, Zone Controllers, PDUs, sensors, displays, ECUs
+│   ├── networks/                 # 10G Ethernet backbone and Front/Rear CAN-FD buses
+│   └── power/                    # 48V primary/backup rails and 12V cascading eFuses
+├── allocations/                  # FunctionAllocations and explicit InterfaceRoutes
+├── .arction/schemas/             # Exported Draft-07 JSON Schemas (from arction-cli)
+├── .vscode/settings.json         # VS Code YAML schema bindings for autocomplete & validation
+└── .github/
+    ├── CODEOWNERS                # Auto-generated file-level team ownership rules
+    └── workflows/
+        └── pr-review.yml         # Caller workflow invoking Arction's reusable PR review workflow
 ```
 
 ## Teams & Domains
@@ -69,3 +72,11 @@ arction-cli export-schema --out-dir .arction/schemas
 ```
 
 Opening this repository in VS Code with the [YAML extension (`redhat.vscode-yaml`)](https://marketplace.visualstudio.com/items?itemName=redhat.vscode-yaml) automatically loads `.vscode/settings.json` and provides inline autocomplete and strict typed unit-suffixed validation from `.arction/schemas/`.
+
+## Pull Request Governance
+
+Every pull request targeting `main` runs [`.github/workflows/pr-review.yml`](.github/workflows/pr-review.yml), which invokes Arction's reusable `pr-review.yml` workflow (`auto-ee-arch/arction/.github/workflows/pr-review.yml@v0.1.0`) using the pinned prebuilt `arction-cli` binary (no Rust or Node.js toolchain installation required):
+
+- Validates the architecture (`arction-cli check`), verifies `.github/CODEOWNERS` (`arction-cli sync-codeowners --check`), and computes semantic diffs, **Budget** deltas, and impacted **Teams** (`arction-cli diff`).
+- Posts and updates a single sticky PR comment highlighting the two intentional near-threshold warnings without blocking merge, while failing CI on any `Error` diagnostic or stale `CODEOWNERS`.
+- Enterprise GitHub Enterprise Server (GHES) or air-gapped deployments can mirror the checksummed release artifacts internally and pass `release_base_url` (and optionally `auto_request_reviewers: true`) in the caller workflow.
