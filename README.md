@@ -1,1 +1,70 @@
 # ee-arch-example2
+
+Official **Arction** reference **Architecture Project** modeling a realistic **Central Compute + Front/Rear Zonal** automotive E/E architecture across **ADAS**, **Cockpit**, **Body**, and **Powertrain** domains.
+
+## Architecture Highlights
+
+- **Central Compute + Zonal Topology**:
+  - `node-ccu` (`central_compute`) partitioned into three isolated **ComputePartitions**: `part-adas-soc` (ADAS SoC & NPU), `part-cockpit-soc` (Digital Cockpit IVI SoC), and `part-safety-mcu` (ASIL-D Safety MCU Island).
+  - `node-zcu-front` and `node-zcu-rear` (`zone_controller`) aggregating regional sensors, actuators, and domain ECUs.
+- **Communication Networks**:
+  - `net-eth-backbone` (10G Automotive Ethernet backbone) interconnecting `node-ccu`, `node-zcu-front`, `node-zcu-rear`, and `node-ivi-display`, plus a 1G point-to-point camera link (`link-front-camera-zcu`) with an explicit multi-hop `InterfaceRoute`.
+  - `net-canfd-front` and `net-canfd-rear` (5 Mbps CAN-FD zonal buses) demonstrating automatic shortest multi-hop gateway inference across Zone Controllers, alongside zero-external-load intra-Node interfaces on `node-ccu`.
+- **48V / 12V Cascading & N-1 Redundant Power Distribution**:
+  - Dual 48V rails (`rail-48v-primary`, `rail-48v-backup`) feeding `node-pdu-primary` and `node-pdu-secondary` with N-1 worst-case 100% redundant feeds to `node-zcu-front`, `node-zcu-rear`, and `node-ccu`.
+  - Multi-level 48V → 12V DC-DC cascading (`efficiency: 0.94` for CCU, `0.92` for Zone Controller eFuse outputs) and per-mode (`sleep`, `standby`, `normal`, `peak`) dark-current limits (`mode_limits`).
+- **Intentional Near-Threshold `Warning` Hotspots**:
+  - `net-canfd-front`: **76.3%** bandwidth utilization (`3.82 / 5.00 Mbps`, exceeding the `70.0%` network warning threshold while staying below `85.0%` error).
+  - `node-ccu / part-adas-soc`: **76.0%** NPU utilization (`152.0 / 200.0 TOPS`, exceeding the `70.0%` compute warning threshold while staying below `90.0%` error).
+
+## Repository Layout
+
+```text
+ee-arch-example2/
+├── arction.yaml                      # Project manifest, PowerModes, and Budget thresholds
+├── teams.yaml                        # Teams (with GitHub handles) and Domains
+├── logical/                          # Domain-owned LogicalFunctions and Interfaces
+│   ├── adas.yaml
+│   ├── body.yaml
+│   ├── cockpit.yaml
+│   └── powertrain.yaml
+├── physical/
+│   ├── nodes/                        # CCU, Zone Controllers, PDUs, sensors, displays, ECUs
+│   ├── networks/                     # 10G Ethernet backbone and Front/Rear CAN-FD buses
+│   └── power/                        # 48V primary/backup rails and 12V cascading eFuses
+├── allocations/                      # FunctionAllocations and explicit InterfaceRoutes
+├── .arction/schemas/                 # Exported Draft-07 JSON Schemas (from arction-cli)
+├── .vscode/settings.json             # VS Code YAML schema bindings for autocomplete & validation
+└── .github/CODEOWNERS                # Auto-generated file-level team ownership rules
+```
+
+## Teams & Domains
+
+| Domain | Team | GitHub Handle |
+| :--- | :--- | :--- |
+| E/E Platform & Backbone (`domain-platform`) | E/E Platform & Architecture Team | `@arction-example/ee-platform` |
+| ADAS (`domain-adas`) | ADAS & Autonomous Driving Team | `@arction-example/adas` |
+| Cockpit (`domain-cockpit`) | Digital Cockpit & IVI Team | `@arction-example/cockpit` |
+| Body (`domain-body`) | Body & Comfort Electronics Team | `@arction-example/body` |
+| Powertrain (`domain-powertrain`) | Powertrain & Energy Systems Team | `@arction-example/powertrain` |
+
+## Validation & IDE Setup
+
+Validate the architecture, budgets, and `CODEOWNERS` using `arction-cli`:
+
+```bash
+# Run full structural, ownership, network, power, and compute budget checks
+arction-cli check .
+arction-cli check . --format json
+
+# Verify .github/CODEOWNERS matches resolved file-level entity Owners
+arction-cli sync-codeowners . --check
+
+# Regenerate .github/CODEOWNERS after adding or reassigning entities
+arction-cli sync-codeowners .
+
+# Refresh exported Draft-07 JSON Schemas for VS Code YAML validation
+arction-cli export-schema --out-dir .arction/schemas
+```
+
+Opening this repository in VS Code with the [YAML extension (`redhat.vscode-yaml`)](https://marketplace.visualstudio.com/items?itemName=redhat.vscode-yaml) automatically loads `.vscode/settings.json` and provides inline autocomplete and strict typed unit-suffixed validation from `.arction/schemas/`.

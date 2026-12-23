@@ -1,0 +1,57 @@
+networks:
+  - id: net-canfd-front
+    name: Front Zone CAN-FD Bus
+    technology: can_fd
+    max_bandwidth_mbps: 5.0
+    domain: domain-platform
+    description: >-
+      5 Mbps Front Zone CAN-FD bus serving front radar, traction inverter, and
+      adaptive lighting (~76% utilization intentional warning hotspot).
+  - id: net-canfd-rear
+    name: Rear Zone CAN-FD Bus
+    technology: can_fd
+    max_bandwidth_mbps: 5.0
+    domain: domain-platform
+    description: 5 Mbps Rear Zone CAN-FD bus serving rear radar, BMS, and rear body access actuators.
+
+links:
+  - id: link-zcu-front-canfd
+    name: Front ZCU Front CAN-FD Tap
+    from_node: node-zcu-front
+    network: net-canfd-front
+    domain: domain-platform
+  - id: link-front-radar-canfd
+    name: Front Radar Front CAN-FD Tap
+    from_node: node-front-radar
+    network: net-canfd-front
+    domain: domain-adas
+  - id: link-front-lighting-canfd
+    name: Front Lighting Front CAN-FD Tap
+    from_node: node-front-lighting
+    network: net-canfd-front
+    domain: domain-body
+  - id: link-inverter-canfd
+    name: Traction Inverter Front CAN-FD Tap
+    from_node: node-inverter-ecu
+    network: net-canfd-front
+    domain: domain-powertrain
+  - id: link-zcu-rear-canfd
+    name: Rear ZCU Rear CAN-FD Tap
+    from_node: node-zcu-rear
+    network: net-canfd-rear
+    domain: domain-platform
+  - id: link-rear-radar-canfd
+    name: Rear Radar Rear CAN-FD Tap
+    from_node: node-rear-radar
+    network: net-canfd-rear
+    domain: domain-adas
+  - id: link-rear-body-canfd
+    name: Rear Body Module Rear CAN-FD Tap
+    from_node: node-rear-body-module
+    network: net-canfd-rear
+    domain: domain-body
+  - id: link-bms-canfd
+    name: BMS Rear CAN-FD Tap
+    from_node: node-bms-ecu
+    network: net-canfd-rear
+    domain: domain-powertrain
