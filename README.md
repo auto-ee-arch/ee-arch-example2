@@ -21,24 +21,24 @@ Official **Arction** reference **Architecture Project** modeling a realistic **C
 
 ```text
 ee-arch-example2/
-├── arction.yaml                      # Project manifest, PowerModes, and Budget thresholds
-├── teams.yaml                        # Teams (with GitHub handles) and Domains
-├── logical/                          # Domain-owned LogicalFunctions and Interfaces
+├── arction.yaml                  # Project manifest, PowerModes, and Budget thresholds
+├── teams.yaml                    # Teams (with GitHub handles) and Domains
+├── logical/                      # Domain-owned LogicalFunctions and Interfaces
 │   ├── adas.yaml
 │   ├── body.yaml
 │   ├── cockpit.yaml
 │   └── powertrain.yaml
 ├── physical/
-│   ├── nodes/                        # CCU, Zone Controllers, PDUs, sensors, displays, ECUs
-│   ├── networks/                     # 10G Ethernet backbone and Front/Rear CAN-FD buses
-│   └── power/                        # 48V primary/backup rails and 12V cascading eFuses
-├── allocations/                      # FunctionAllocations and explicit InterfaceRoutes
-├── .arction/schemas/                 # Exported Draft-07 JSON Schemas (from arction-cli)
-├── .vscode/settings.json             # VS Code YAML schema bindings for autocomplete & validation
+│   ├── nodes/                    # CCU, Zone Controllers, PDUs, sensors, displays, ECUs
+│   ├── networks/                 # 10G Ethernet backbone and Front/Rear CAN-FD buses
+│   └── power/                    # 48V primary/backup rails and 12V cascading eFuses
+├── allocations/                  # FunctionAllocations and explicit InterfaceRoutes
+├── .arction/schemas/             # Exported Draft-07 JSON Schemas (from arction-cli)
+├── .vscode/settings.json         # VS Code YAML schema bindings for autocomplete & validation
 └── .github/
-    ├── CODEOWNERS                    # Auto-generated file-level team ownership rules
+    ├── CODEOWNERS                # Auto-generated file-level team ownership rules
     └── workflows/
-        └── pr-review.yml             # Caller workflow invoking Arction's reusable PR review workflow
+        └── pr-review.yml         # Caller workflow invoking Arction's reusable PR review workflow
 ```
 
 ## Teams & Domains
