@@ -1,0 +1,44 @@
+networks:
+  - id: net-eth-backbone
+    name: Automotive Ethernet 10G Backbone
+    technology: automotive_ethernet_10g
+    max_bandwidth_mbps: 10000.0
+    domain: domain-platform
+    description: High-speed switched Automotive Ethernet backbone interconnecting CCU, Front/Rear ZCUs, and Cabin Display.
+
+links:
+  - id: link-ccu-backbone
+    name: CCU to Ethernet Backbone
+    from_node: node-ccu
+    network: net-eth-backbone
+    max_bandwidth_mbps: 10000.0
+    domain: domain-platform
+    description: 10GBASE-T1 trunk link connecting Central Compute Unit to the Ethernet backbone.
+  - id: link-zcu-front-backbone
+    name: Front ZCU to Ethernet Backbone
+    from_node: node-zcu-front
+    network: net-eth-backbone
+    max_bandwidth_mbps: 2500.0
+    domain: domain-platform
+    description: 2.5GBASE-T1 zonal uplink from Front Zone Controller to the Ethernet backbone.
+  - id: link-zcu-rear-backbone
+    name: Rear ZCU to Ethernet Backbone
+    from_node: node-zcu-rear
+    network: net-eth-backbone
+    max_bandwidth_mbps: 2500.0
+    domain: domain-platform
+    description: 2.5GBASE-T1 zonal uplink from Rear Zone Controller to the Ethernet backbone.
+  - id: link-ivi-display-backbone
+    name: Cockpit Display to Ethernet Backbone
+    from_node: node-ivi-display
+    network: net-eth-backbone
+    max_bandwidth_mbps: 1000.0
+    domain: domain-cockpit
+    description: 1000BASE-T1 display video link from Ethernet backbone to the Panoramic Cockpit Display.
+  - id: link-front-camera-zcu
+    name: Front Camera to Front ZCU Ethernet Link
+    from_node: node-front-camera
+    to_node: node-zcu-front
+    max_bandwidth_mbps: 1000.0
+    domain: domain-adas
+    description: Dedicated 1000BASE-T1 point-to-point sensor link from Front ADAS Camera into Front ZCU.

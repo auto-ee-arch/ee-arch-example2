@@ -1,0 +1,141 @@
+{
+  "$id": "https://arction.dev/schemas/v1/networks.schema.json",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "definitions": {
+    "Link": {
+      "additionalProperties": false,
+      "anyOf": [
+        {
+          "properties": {
+            "to_node": {
+              "$ref": "#/definitions/SlugId"
+            }
+          },
+          "required": [
+            "to_node"
+          ]
+        },
+        {
+          "properties": {
+            "network": {
+              "$ref": "#/definitions/SlugId"
+            }
+          },
+          "required": [
+            "network"
+          ]
+        }
+      ],
+      "properties": {
+        "description": {
+          "description": "Optional description of the Link.",
+          "type": "string"
+        },
+        "domain": {
+          "$ref": "#/definitions/SlugId",
+          "description": "Domain ID this Link belongs to."
+        },
+        "from_node": {
+          "$ref": "#/definitions/SlugId",
+          "description": "Origin Node ID for this Link."
+        },
+        "id": {
+          "$ref": "#/definitions/SlugId"
+        },
+        "max_bandwidth_mbps": {
+          "description": "Maximum link speed in megabits per second (Mbps).",
+          "minimum": 0.0,
+          "type": "number"
+        },
+        "name": {
+          "description": "Human-readable name of the Link.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "network": {
+          "$ref": "#/definitions/SlugId",
+          "description": "Attached Network ID for a Node-to-Network link (or underlying Network for a point-to-point Link)."
+        },
+        "owner": {
+          "$ref": "#/definitions/SlugId",
+          "description": "Optional explicit Owner Team ID overriding the Domain default_owner."
+        },
+        "to_node": {
+          "$ref": "#/definitions/SlugId",
+          "description": "Destination Node ID for a point-to-point Link."
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "from_node"
+      ],
+      "type": "object"
+    },
+    "Network": {
+      "additionalProperties": false,
+      "properties": {
+        "description": {
+          "description": "Optional description of the Network.",
+          "type": "string"
+        },
+        "domain": {
+          "$ref": "#/definitions/SlugId",
+          "description": "Domain ID this Network belongs to."
+        },
+        "id": {
+          "$ref": "#/definitions/SlugId"
+        },
+        "max_bandwidth_mbps": {
+          "description": "Maximum bandwidth capacity of the Network in megabits per second (Mbps).",
+          "minimum": 0.0,
+          "type": "number"
+        },
+        "name": {
+          "description": "Human-readable name of the Network.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "owner": {
+          "$ref": "#/definitions/SlugId",
+          "description": "Optional explicit Owner Team ID overriding the Domain default_owner."
+        },
+        "technology": {
+          "description": "Network technology (e.g., ethernet, automotive_ethernet_10g, can_fd, can, lin).",
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "name"
+      ],
+      "type": "object"
+    },
+    "SlugId": {
+      "description": "Globally unique lowercase slug identifier (ASCII lowercase letters, digits, '-', or '_', starting with a letter or digit).",
+      "pattern": "^[a-z0-9][a-z0-9_-]*$",
+      "type": "string"
+    }
+  },
+  "description": "Communication Networks (Ethernet, CAN-FD, CAN, LIN) and physical/logical Links connecting Nodes.",
+  "properties": {
+    "links": {
+      "description": "Communication Links attaching Nodes to a Network or directly to another Node.",
+      "items": {
+        "$ref": "#/definitions/Link"
+      },
+      "type": "array"
+    },
+    "networks": {
+      "description": "Shared communication mediums or backbones carrying routed Interfaces.",
+      "items": {
+        "$ref": "#/definitions/Network"
+      },
+      "type": "array"
+    }
+  },
+  "title": "Arction Communication Topology (physical/networks/*.yaml)",
+  "type": "object"
+}

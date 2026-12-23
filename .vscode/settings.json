@@ -1,0 +1,11 @@
+{
+  "yaml.schemas": {
+    "./.arction/schemas/arction.schema.json": "arction.yaml",
+    "./.arction/schemas/teams.schema.json": ["teams.yaml", "teams.yml"],
+    "./.arction/schemas/logical.schema.json": "logical/**/*.y*ml",
+    "./.arction/schemas/nodes.schema.json": "physical/nodes/**/*.y*ml",
+    "./.arction/schemas/networks.schema.json": "physical/networks/**/*.y*ml",
+    "./.arction/schemas/power.schema.json": "physical/power/**/*.y*ml",
+    "./.arction/schemas/allocations.schema.json": "allocations/**/*.y*ml"
+  }
+}

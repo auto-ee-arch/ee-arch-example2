@@ -1,0 +1,40 @@
+nodes:
+  - id: node-ccu
+    name: Central Compute Unit (CCU)
+    kind: central_compute
+    domain: domain-platform
+    voltage_v: 12.0
+    power_draw:
+      sleep:
+        current_a: 0.015
+      standby:
+        power_w: 18.0
+      normal:
+        power_w: 95.0
+      peak:
+        power_w: 145.0
+    partitions:
+      - id: part-adas-soc
+        name: ADAS SoC & NPU Partition
+        compute_capacity:
+          cpu_cores: 16.0
+          ram_mb: 32768.0
+          flash_mb: 65536.0
+          npu_tops: 200.0
+        description: High-performance ADAS SoC hosting perception, sensor fusion, and trajectory planning.
+      - id: part-cockpit-soc
+        name: Digital Cockpit IVI SoC Partition
+        compute_capacity:
+          cpu_cores: 12.0
+          ram_mb: 16384.0
+          flash_mb: 65536.0
+          npu_tops: 40.0
+        description: Isolated infotainment and instrument cluster SoC partition.
+      - id: part-safety-mcu
+        name: ASIL-D Safety MCU Island
+        compute_capacity:
+          cpu_cores: 6.0
+          ram_mb: 256.0
+          flash_mb: 64.0
+        description: Lockstep ASIL-D microcontroller island hosting AEB supervision and VCU coordination.
+    description: Dual-fed fail-operational Central Compute Unit integrating ADAS, Cockpit, and ASIL-D Safety compute partitions.
