@@ -38,7 +38,8 @@ ee-arch-example2/
 └── .github/
     ├── CODEOWNERS                # Auto-generated file-level team ownership rules
     └── workflows/
-        └── pr-review.yml         # Caller workflow invoking Arction's reusable PR review workflow
+        ├── pr-review.yml         # Caller workflow invoking Arction's reusable PR review workflow
+        └── deploy-pages.yml      # Caller workflow publishing the static GitHub Pages viewer
 ```
 
 ## Teams & Domains
@@ -80,3 +81,11 @@ Every pull request targeting `main` runs [`.github/workflows/pr-review.yml`](.gi
 - Validates the architecture (`arction-cli check`), verifies `.github/CODEOWNERS` (`arction-cli sync-codeowners --check`), and computes semantic diffs, **Budget** deltas, and impacted **Teams** (`arction-cli diff`).
 - Posts and updates a single sticky PR comment highlighting the two intentional near-threshold warnings without blocking merge, while failing CI on any `Error` diagnostic or stale `CODEOWNERS`.
 - Enterprise GitHub Enterprise Server (GHES) or air-gapped deployments can mirror the checksummed release artifacts internally and pass `release_base_url` (and optionally `auto_request_reviewers: true`) in the caller workflow.
+
+## GitHub Pages Viewer Deployment
+
+Pushes to `main` (and manual `workflow_dispatch` runs) trigger [`.github/workflows/deploy-pages.yml`](.github/workflows/deploy-pages.yml), which invokes Arction's reusable `deploy-pages.yml` workflow (`auto-ee-arch/arction/.github/workflows/deploy-pages.yml@v0.3.0`) with zero Rust or Node.js toolchain installation:
+
+- Downloads and SHA-256 verifies pinned prebuilt `arction-cli` and `arction-pages-ui` artifacts (supporting an optional `release_base_url` override for GHES or air-gapped mirrors).
+- Assembles the compiled `model.json` and `arction-pages-ui` static assets into a ready-to-deploy GitHub Pages directory that loads cleanly under `/ee-arch-example2/` with all four interactive views (Logical Interfaces, Communication Topology, Power Topology, Allocation & Load) and zero external network dependencies.
+- Publishes the assembled static viewer via GitHub Pages (`actions/upload-pages-artifact` and `actions/deploy-pages`).
