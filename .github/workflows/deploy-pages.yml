@@ -17,7 +17,7 @@ concurrency:
 
 jobs:
   arction-pages:
-    uses: auto-ee-arch/arction/.github/workflows/deploy-pages.yml@v0.4.0
+    uses: auto-ee-arch/arction/.github/workflows/deploy-pages.yml@v0.4
     with:
-      version: v0.4.0
+      version: v0.4
       project_path: "."
