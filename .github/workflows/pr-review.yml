@@ -11,9 +11,9 @@ permissions:
 
 jobs:
   arction-review:
-    uses: auto-ee-arch/arction/.github/workflows/pr-review.yml@v0.2.0
+    uses: auto-ee-arch/arction/.github/workflows/pr-review.yml@v0.4.1
     with:
-      version: v0.2.0
+      version: v0.4.1
       project_path: "."
       check_codeowners: true
       auto_request_reviewers: false
