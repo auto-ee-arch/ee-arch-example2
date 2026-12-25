@@ -76,7 +76,7 @@ Opening this repository in VS Code with the [YAML extension (`redhat.vscode-yaml
 
 ## Pull Request Governance
 
-Every pull request targeting `main` runs [`.github/workflows/pr-review.yml`](.github/workflows/pr-review.yml), which invokes Arction's reusable `pr-review.yml` workflow (`auto-ee-arch/arction/.github/workflows/pr-review.yml@v0.4`) using the pinned prebuilt `arction-cli` binary (no Rust or Node.js toolchain installation required):
+Every pull request targeting `main` runs [`.github/workflows/pr-review.yml`](.github/workflows/pr-review.yml), which invokes Arction's reusable `pr-review.yml` workflow (`auto-ee-arch/arction/.github/workflows/pr-review.yml@v0.4.1`) using the pinned prebuilt `arction-cli` binary (no Rust or Node.js toolchain installation required):
 
 - Validates the architecture (`arction-cli check`), verifies `.github/CODEOWNERS` (`arction-cli sync-codeowners --check`), and computes semantic diffs, **Budget** deltas, and impacted **Teams** (`arction-cli diff`).
 - Posts and updates a single sticky PR comment highlighting the two intentional near-threshold warnings without blocking merge, while failing CI on any `Error` diagnostic or stale `CODEOWNERS`.
@@ -84,7 +84,7 @@ Every pull request targeting `main` runs [`.github/workflows/pr-review.yml`](.gi
 
 ## GitHub Pages Viewer Deployment
 
-Pushes to `main` (and manual `workflow_dispatch` runs) trigger [`.github/workflows/deploy-pages.yml`](.github/workflows/deploy-pages.yml), which invokes Arction's reusable `deploy-pages.yml` workflow (`auto-ee-arch/arction/.github/workflows/deploy-pages.yml@v0.4`) with zero Rust or Node.js toolchain installation:
+Pushes to `main` (and manual `workflow_dispatch` runs) trigger [`.github/workflows/deploy-pages.yml`](.github/workflows/deploy-pages.yml), which invokes Arction's reusable `deploy-pages.yml` workflow (`auto-ee-arch/arction/.github/workflows/deploy-pages.yml@v0.4.1`) with zero Rust or Node.js toolchain installation:
 
 - Downloads and SHA-256 verifies pinned prebuilt `arction-cli` and `arction-pages-ui` artifacts (supporting an optional `release_base_url` override for GHES or air-gapped mirrors).
 - Assembles the compiled `model.json` and `arction-pages-ui` static assets into a ready-to-deploy GitHub Pages directory that loads cleanly under `/ee-arch-example2/` with all four interactive views (Logical Interfaces, Communication Topology, Power Topology, Allocation & Load) and zero external network dependencies.
