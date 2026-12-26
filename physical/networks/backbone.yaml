@@ -51,7 +51,7 @@ links:
     from_port: eth0
     to_node: node-eth-switch
     to_port: p3
-    ethernet: {allowed_vlans: [20]}
+    # Both access ports have PVID 20. No extra Link allowlist is needed.
     max_bandwidth_mbps: 1000.0
     domain: domain-cockpit
     description: 1000BASE-T1 point-to-point display video link between the Central Ethernet Switch and the Panoramic Cockpit Display.

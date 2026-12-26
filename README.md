@@ -12,7 +12,7 @@ In **Communication Topology**, select **Automotive Ethernet 10G Backbone** in th
 
 The canvas shows the switch inside the CCU and four physical backbone Links. The Ethernet Network groups these Links and holds the VLAN catalog. Selecting it highlights the devices and ports on the backbone. The dedicated camera Link and shared CAN-FD buses stay visible but dimmed.
 
-The switch ports p0 through p3 each declare `ethernet.vlan_network: net-eth-backbone` in [central-compute.yaml](physical/nodes/central-compute.yaml). All four backbone Links in [backbone.yaml](physical/networks/backbone.yaml) inherit that Network through their `to_port` bindings. Each Link retains its own VLAN allowlist. The dedicated camera Link has no catalog on either endpoint and remains independent.
+The switch ports p0 through p3 each declare `ethernet.vlan_network: net-eth-backbone` in [central-compute.yaml](physical/nodes/central-compute.yaml). All four backbone Links in [backbone.yaml](physical/networks/backbone.yaml) inherit that Network through their `to_port` bindings. The CCU and ZCU Links use explicit VLAN allowlists. The display Link relies on its access ports. The dedicated camera Link has no catalog on either endpoint and remains independent.
 
 In Desktop, select `link-zcu-front-backbone`. The **Network** selector shows **(inherit: net-eth-backbone)**. Port p1 supplies the catalog for both ends of this Link. Configuring a different Network on the Front ZCU endpoint would trigger a conflict. The unwired p4 can still have a VLAN without adding a Link.
 
@@ -29,11 +29,17 @@ To inspect the configuration in Desktop, select `node-eth-switch` and open **Man
 | p0 | CCU | 10 ADAS | 20 Cockpit, 30 Diagnostics | 10, 20, 30 |
 | p1 | Front ZCU | 10 ADAS | — | 10 |
 | p2 | Rear ZCU | 10 ADAS | — | 10 |
-| p3 | Cockpit display | 20 Cockpit | — | 20 |
+| p3 | Cockpit display | 20 Cockpit | — | No extra restriction |
 | p4 | Reserved gateway expansion | 30 Diagnostics | — | Unwired |
 | p5 | Reserved service port | — | — | Unwired |
 
 To assign a VLAN to the remaining unconfigured port p5, choose the backbone in **VLAN Network** and select an existing PVID. Queue 6 remains a separate priority constraint for the camera stream.
+
+### Following a VLAN across the switch
+
+Select [`if-display-video`](logical/cockpit.yaml) in the Explorer. **Protocol & Timing Constraints** shows **Inferred VLAN 20**. The Interface omits `vlan_id`. The CCU and switch p0 carry VLAN 20 tagged, while switch p3 and display eth0 carry it untagged. Only VLAN 20 works on both Links. The inferred route carries 420 Mbps peak on each Link.
+
+For a negative test in a disposable copy, set `allowed_vlans: [10]` on the display Link. Run `arction-cli check .` to see `vlan_unreachable`. Restore the Link and change only p3 from PVID 20 to tagged VLAN 20 to reproduce `vlan_tag_mismatch` against display eth0.
 
 ## Architecture Highlights
 
