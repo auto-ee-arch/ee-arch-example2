@@ -64,8 +64,7 @@
                   }
                 },
                 "required": [
-                  "id",
-                  "name"
+                  "id"
                 ],
                 "type": "object"
               },
@@ -86,8 +85,7 @@
                   }
                 },
                 "required": [
-                  "id",
-                  "name"
+                  "id"
                 ],
                 "type": "object"
               },
@@ -218,8 +216,7 @@
                   }
                 },
                 "required": [
-                  "id",
-                  "name"
+                  "id"
                 ],
                 "type": "object"
               },
@@ -240,8 +237,7 @@
                   }
                 },
                 "required": [
-                  "id",
-                  "name"
+                  "id"
                 ],
                 "type": "object"
               },
