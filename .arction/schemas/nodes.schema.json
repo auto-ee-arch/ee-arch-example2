@@ -5,11 +5,108 @@
   "definitions": {
     "CommunicationPort": {
       "additionalProperties": false,
-      "description": "Physical or logical communication port on a hardware Node or Switch (e.g., ETH0, P1, CAN0, LIN0).",
+      "dependencies": {
+        "can_fd": {
+          "properties": {
+            "technology": {
+              "pattern": "^[Cc][Aa][Nn][_-]?[Ff][Dd]$",
+              "type": "string"
+            }
+          },
+          "required": [
+            "technology"
+          ]
+        },
+        "ethernet": {
+          "properties": {
+            "technology": {
+              "pattern": "[Ee][Tt][Hh][Ee][Rr][Nn][Ee][Tt]|^[Ee][Tt][Hh]$",
+              "type": "string"
+            }
+          },
+          "required": [
+            "technology"
+          ]
+        }
+      },
+      "description": "Physical or logical CommunicationPort on a hardware Node (e.g., ETH0, P1, CAN0, LIN0).",
       "properties": {
+        "can_fd": {
+          "additionalProperties": false,
+          "properties": {
+            "arbitration_bitrate_kbps": {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            "data_bitrate_kbps": {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            }
+          },
+          "required": [
+            "arbitration_bitrate_kbps",
+            "data_bitrate_kbps"
+          ],
+          "type": "object"
+        },
         "description": {
           "description": "Optional description of the communication port.",
           "type": "string"
+        },
+        "ethernet": {
+          "additionalProperties": false,
+          "properties": {
+            "queues": {
+              "items": {
+                "additionalProperties": false,
+                "properties": {
+                  "id": {
+                    "maximum": 7,
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "name": {
+                    "pattern": "\\S",
+                    "type": "string"
+                  },
+                  "vlan_id": {
+                    "maximum": 4094,
+                    "minimum": 1,
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "id",
+                  "name"
+                ],
+                "type": "object"
+              },
+              "type": "array"
+            },
+            "vlans": {
+              "items": {
+                "additionalProperties": false,
+                "properties": {
+                  "id": {
+                    "maximum": 4094,
+                    "minimum": 1,
+                    "type": "integer"
+                  },
+                  "name": {
+                    "pattern": "\\S",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "id",
+                  "name"
+                ],
+                "type": "object"
+              },
+              "type": "array"
+            }
+          },
+          "type": "object"
         },
         "id": {
           "$ref": "#/definitions/SlugId"
@@ -22,6 +119,7 @@
         "name": {
           "description": "Optional short display label for the port (e.g., 'P1', 'ETH0', 'CAN0').",
           "minLength": 1,
+          "pattern": "\\S",
           "type": "string"
         },
         "phy": {
@@ -58,6 +156,7 @@
         "name": {
           "description": "Human-readable name of the ComputePartition.",
           "minLength": 1,
+          "pattern": "\\S",
           "type": "string"
         }
       },
@@ -115,10 +214,7 @@
         "kind": {
           "description": "Hardware classification of the Node.",
           "enum": [
-            "central_compute",
-            "zone_controller",
             "ecu",
-            "gateway",
             "switch",
             "sensor",
             "actuator",
@@ -129,6 +225,7 @@
         "name": {
           "description": "Human-readable name of the hardware Node.",
           "minLength": 1,
+          "pattern": "\\S",
           "type": "string"
         },
         "owner": {
@@ -137,7 +234,7 @@
         },
         "parent_node": {
           "$ref": "#/definitions/SlugId",
-          "description": "Optional host Node ID when a switch Node is integrated inside a host Node (e.g., central_compute, gateway, zone_controller, or ecu)."
+          "description": "Optional host Node ID when a switch Node is integrated inside a host Node (e.g., ecu)."
         },
         "partitions": {
           "description": "Optional isolated ComputePartitions hosted inside this Node.",

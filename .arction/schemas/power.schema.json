@@ -46,6 +46,7 @@
         "name": {
           "description": "Human-readable name of the PowerChannel.",
           "minLength": 1,
+          "pattern": "\\S",
           "type": "string"
         },
         "owner": {
@@ -136,6 +137,7 @@
         "name": {
           "description": "Human-readable name of the PowerRail.",
           "minLength": 1,
+          "pattern": "\\S",
           "type": "string"
         },
         "owner": {

@@ -2,6 +2,11 @@ networks:
   - id: net-eth-backbone
     name: Automotive Ethernet 10G Backbone
     technology: automotive_ethernet_10g
+    ethernet:
+      vlans:
+        - {id: 10, name: ADAS}
+      queues:
+        - {id: 6, name: Camera, vlan_id: 10}
     topology: switched
     max_bandwidth_mbps: 10000.0
     domain: domain-platform

@@ -49,6 +49,9 @@ functions:
 
 interfaces:
   - id: if-front-camera-stream
+    max_latency_ms: 20
+    priority: 6
+    vlan_id: 10
     name: Front Camera Video Stream
     kind: service
     domain: domain-adas

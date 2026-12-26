@@ -2,11 +2,17 @@
 
 Official **Arction** reference **Architecture Project** modeling a realistic **Central Compute + Front/Rear Zonal** automotive E/E architecture across **ADAS**, **Cockpit**, **Body**, and **Powertrain** domains.
 
+## Reviewing the 1.0.0 model
+
+The central and zonal controllers use the hardware kind `ecu`. Their names and wiring describe their roles. Use Arction 1.0.0 to validate this project and refresh its seven schemas.
+
+Select `net-eth-backbone` in Communication Topology. Under **Protocol & Timing Constraints**, follow VLAN 10 and queue 6 to `if-front-camera-stream`. Its 20 ms maximum latency is a declared requirement. The bandwidth budget accounts for 450 Mbps of peak camera traffic on each traversed link. Both CAN-FD buses declare 500 kbps arbitration and 5000 kbps data rates, with explicit 5 Mbps budgets.
+
 ## Architecture Highlights
 
 - **Central Compute + Zonal Topology**:
-  - `node-ccu` (`central_compute`) partitioned into three isolated **ComputePartitions**: `part-adas-soc` (ADAS SoC & NPU), `part-cockpit-soc` (Digital Cockpit IVI SoC), and `part-safety-mcu` (ASIL-D Safety MCU Island).
-  - `node-zcu-front` and `node-zcu-rear` (`zone_controller`) aggregating regional sensors, actuators, and domain ECUs.
+  - `node-ccu` (`ecu`) partitioned into three isolated **ComputePartitions**: `part-adas-soc` (ADAS SoC & NPU), `part-cockpit-soc` (Digital Cockpit IVI SoC), and `part-safety-mcu` (ASIL-D Safety MCU Island).
+  - `node-zcu-front` and `node-zcu-rear` (`ecu`) aggregating regional sensors, actuators, and domain ECUs.
 - **Communication Networks**:
   - `net-eth-backbone` (10G Automotive Ethernet backbone) interconnecting `node-ccu`, `node-zcu-front`, `node-zcu-rear`, and `node-ivi-display`, plus a 1G point-to-point camera link (`link-front-camera-zcu`) with an explicit multi-hop `InterfaceRoute`.
   - `net-canfd-front` and `net-canfd-rear` (5 Mbps CAN-FD zonal buses) demonstrating automatic shortest multi-hop gateway inference across Zone Controllers, alongside zero-external-load intra-Node interfaces on `node-ccu`.
@@ -14,7 +20,7 @@ Official **Arction** reference **Architecture Project** modeling a realistic **C
   - Dual 48V rails (`rail-48v-primary`, `rail-48v-backup`) feeding `node-pdu-primary` and `node-pdu-secondary` with N-1 worst-case 100% redundant feeds to `node-zcu-front`, `node-zcu-rear`, and `node-ccu`.
   - Multi-level 48V → 12V DC-DC cascading (`efficiency: 0.94` for CCU, `0.92` for Zone Controller eFuse outputs) and per-mode (`sleep`, `standby`, `normal`, `peak`) dark-current limits (`mode_limits`).
 - **Intentional Near-Threshold `Warning` Hotspots**:
-  - `net-canfd-front`: **76.3%** bandwidth utilization (`3.82 / 5.00 Mbps`, exceeding the `70.0%` network warning threshold while staying below `85.0%` error).
+  - `net-canfd-front`: **76.3%** bandwidth utilization (`3.81704 / 5 Mbps`, exceeding the `70.0%` network warning threshold while staying below `85.0%` error).
   - `node-ccu / part-adas-soc`: **76.0%** NPU utilization (`152.0 / 200.0 TOPS`, exceeding the `70.0%` compute warning threshold while staying below `90.0%` error).
 
 ## Repository Layout
@@ -76,7 +82,7 @@ Opening this repository in VS Code with the [YAML extension (`redhat.vscode-yaml
 
 ## Pull Request Governance
 
-Every pull request targeting `main` runs [`.github/workflows/pr-review.yml`](.github/workflows/pr-review.yml), which invokes Arction's reusable `pr-review.yml` workflow (`auto-ee-arch/arction/.github/workflows/pr-review.yml@v0.4.1`) using the pinned prebuilt `arction-cli` binary (no Rust or Node.js toolchain installation required):
+Every pull request targeting `main` runs [`.github/workflows/pr-review.yml`](.github/workflows/pr-review.yml), which invokes Arction's reusable `pr-review.yml` workflow (`auto-ee-arch/arction/.github/workflows/pr-review.yml@v1.0.0`) using the pinned prebuilt `arction-cli` binary (no Rust or Node.js toolchain installation required):
 
 - Validates the architecture (`arction-cli check`), verifies `.github/CODEOWNERS` (`arction-cli sync-codeowners --check`), and computes semantic diffs, **Budget** deltas, and impacted **Teams** (`arction-cli diff`).
 - Posts and updates a single sticky PR comment highlighting the two intentional near-threshold warnings without blocking merge, while failing CI on any `Error` diagnostic or stale `CODEOWNERS`.
@@ -84,7 +90,7 @@ Every pull request targeting `main` runs [`.github/workflows/pr-review.yml`](.gi
 
 ## GitHub Pages Viewer Deployment
 
-Pushes to `main` (and manual `workflow_dispatch` runs) trigger [`.github/workflows/deploy-pages.yml`](.github/workflows/deploy-pages.yml), which invokes Arction's reusable `deploy-pages.yml` workflow (`auto-ee-arch/arction/.github/workflows/deploy-pages.yml@v0.4.1`) with zero Rust or Node.js toolchain installation:
+Pushes to `main` (and manual `workflow_dispatch` runs) trigger [`.github/workflows/deploy-pages.yml`](.github/workflows/deploy-pages.yml), which invokes Arction's reusable `deploy-pages.yml` workflow (`auto-ee-arch/arction/.github/workflows/deploy-pages.yml@v1.0.0`) with zero Rust or Node.js toolchain installation:
 
 - Downloads and SHA-256 verifies pinned prebuilt `arction-cli` and `arction-pages-ui` artifacts (supporting an optional `release_base_url` override for GHES or air-gapped mirrors).
 - Assembles the compiled `model.json` and `arction-pages-ui` static assets into a ready-to-deploy GitHub Pages directory that loads cleanly under `/ee-arch-example2/` with all four interactive views (Logical Interfaces, Communication Topology, Power Topology, Allocation & Load) and zero external network dependencies.
