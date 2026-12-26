@@ -83,9 +83,10 @@ nodes:
       - id: p4
         name: P4
         technology: ethernet
+        ethernet: {vlan_network: net-eth-backbone, pvid: 30}
         phy: 100BASE-T1
         max_bandwidth_mbps: 100.0
-        description: Reserved 100BASE-T1 expansion port for auxiliary telematics/gateway nodes.
+        description: Reserved 100BASE-T1 gateway expansion port, provisioned for Diagnostics before wiring.
       - id: p5
         name: P5
         technology: ethernet

@@ -6,11 +6,19 @@ Official **Arction** reference **Architecture Project** modeling a realistic **C
 
 The central and zonal controllers use the hardware kind `ecu`. Their names and wiring describe their roles. Use Arction 1.0.0 to validate this project and refresh its seven schemas.
 
-Select `net-eth-backbone` in Communication Topology. Under **Protocol & Timing Constraints**, follow VLAN 10 and queue 6 to `if-front-camera-stream`. Its 20 ms maximum latency is a declared requirement. The bandwidth budget accounts for 450 Mbps of peak camera traffic on each traversed link. Both CAN-FD buses declare 500 kbps arbitration and 5000 kbps data rates, with explicit 5 Mbps budgets.
+In **Communication Topology**, select **Automotive Ethernet 10G Backbone** in the Networks bar or `net-eth-backbone` in the Explorer. Under **Protocol & Timing Constraints**, follow VLAN 10 and queue 6 to `if-front-camera-stream`. Its 20 ms maximum latency is a declared requirement. The bandwidth budget accounts for 450 Mbps of peak camera traffic on each traversed link. Both CAN-FD buses declare 500 kbps arbitration and 5000 kbps data rates, with explicit 5 Mbps budgets.
 
 ### Inspecting VLAN membership
 
-The Ethernet backbone defines each VID once. Select `net-eth-backbone` to see the members of each VLAN, then select `node-eth-switch` and open **Manage Ports…**. Both zonal ports share the same ADAS VLAN. The host uplink carries two more VLANs with tags.
+The canvas shows the switch inside the CCU and four physical backbone Links. The Ethernet Network groups these Links and holds the VLAN catalog. Selecting it highlights the devices and ports on the backbone. The dedicated camera Link and shared CAN-FD buses stay visible but dimmed.
+
+Use the **VLAN** selector to check the switch wiring.
+
+- **10 · ADAS** highlights p0, p1 and p2 and all three Links to the CCU and zonal controllers.
+- **20 · Cockpit** highlights p0 and p3 and both Links between the CCU, switch and display.
+- **30 · Diagnostics** highlights p0 and the unwired p4. Choose **Focus** to see just the CCU uplink. Choose **Back to Overview** to restore the full diagram.
+
+To inspect the configuration in Desktop, select `node-eth-switch` and open **Manage Ports…**.
 
 | Switch port | Destination | Untagged (PVID) | Tagged | Link allows |
 |---|---|---|---|---|
@@ -18,8 +26,10 @@ The Ethernet backbone defines each VID once. Select `net-eth-backbone` to see th
 | p1 | Front ZCU | 10 ADAS | — | 10 |
 | p2 | Rear ZCU | 10 ADAS | — | 10 |
 | p3 | Cockpit display | 20 Cockpit | — | 20 |
+| p4 | Reserved gateway expansion | 30 Diagnostics | — | Unwired |
+| p5 | Reserved service port | — | — | Unwired |
 
-The spare ports p4 and p5 have no membership. To provision one before wiring, choose the backbone in **VLAN Network** and select an existing PVID. Queue 6 remains a separate priority constraint for the camera stream.
+To assign a VLAN to the remaining unconfigured port p5, choose the backbone in **VLAN Network** and select an existing PVID. Queue 6 remains a separate priority constraint for the camera stream.
 
 ## Architecture Highlights
 
