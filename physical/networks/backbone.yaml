@@ -22,7 +22,6 @@ links:
     to_node: node-eth-switch
     to_port: p0
     ethernet: {allowed_vlans: [10, 20, 30]}
-    network: net-eth-backbone
     max_bandwidth_mbps: 10000.0
     domain: domain-platform
     description: Internal 10GBASE-KR host uplink connecting Central Compute Unit compute complex to its integrated Ethernet Switch.
@@ -33,7 +32,6 @@ links:
     to_node: node-eth-switch
     to_port: p1
     ethernet: {allowed_vlans: [10]}
-    network: net-eth-backbone
     max_bandwidth_mbps: 2500.0
     domain: domain-platform
     description: 2.5GBASE-T1 point-to-point zonal uplink from Front Zone Controller to the Central Ethernet Switch.
@@ -44,7 +42,6 @@ links:
     to_node: node-eth-switch
     to_port: p2
     ethernet: {allowed_vlans: [10]}
-    network: net-eth-backbone
     max_bandwidth_mbps: 2500.0
     domain: domain-platform
     description: 2.5GBASE-T1 point-to-point zonal uplink from Rear Zone Controller to the Central Ethernet Switch.
@@ -55,7 +52,6 @@ links:
     to_node: node-eth-switch
     to_port: p3
     ethernet: {allowed_vlans: [20]}
-    network: net-eth-backbone
     max_bandwidth_mbps: 1000.0
     domain: domain-cockpit
     description: 1000BASE-T1 point-to-point display video link between the Central Ethernet Switch and the Panoramic Cockpit Display.

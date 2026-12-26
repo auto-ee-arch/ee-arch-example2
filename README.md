@@ -12,6 +12,10 @@ In **Communication Topology**, select **Automotive Ethernet 10G Backbone** in th
 
 The canvas shows the switch inside the CCU and four physical backbone Links. The Ethernet Network groups these Links and holds the VLAN catalog. Selecting it highlights the devices and ports on the backbone. The dedicated camera Link and shared CAN-FD buses stay visible but dimmed.
 
+The switch ports p0 through p3 each declare `ethernet.vlan_network: net-eth-backbone` in [central-compute.yaml](physical/nodes/central-compute.yaml). All four backbone Links in [backbone.yaml](physical/networks/backbone.yaml) inherit that Network through their `to_port` bindings. Each Link retains its own VLAN allowlist. The dedicated camera Link has no catalog on either endpoint and remains independent.
+
+In Desktop, select `link-zcu-front-backbone`. The **Network** selector shows **(inherit: net-eth-backbone)**. Port p1 supplies the catalog for both ends of this Link. Configuring a different Network on the Front ZCU endpoint would trigger a conflict. The unwired p4 can still have a VLAN without adding a Link.
+
 Use the **VLAN** selector to check the switch wiring.
 
 - **10 · ADAS** highlights p0, p1 and p2 and all three Links to the CCU and zonal controllers.
