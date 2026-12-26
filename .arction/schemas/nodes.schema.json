@@ -56,6 +56,11 @@
         "ethernet": {
           "additionalProperties": false,
           "properties": {
+            "pvid": {
+              "maximum": 4094,
+              "minimum": 1,
+              "type": "integer"
+            },
             "queues": {
               "items": {
                 "additionalProperties": false,
@@ -82,26 +87,17 @@
               },
               "type": "array"
             },
-            "vlans": {
+            "tagged_vlans": {
               "items": {
-                "additionalProperties": false,
-                "properties": {
-                  "id": {
-                    "maximum": 4094,
-                    "minimum": 1,
-                    "type": "integer"
-                  },
-                  "name": {
-                    "pattern": "\\S",
-                    "type": "string"
-                  }
-                },
-                "required": [
-                  "id"
-                ],
-                "type": "object"
+                "maximum": 4094,
+                "minimum": 1,
+                "type": "integer"
               },
-              "type": "array"
+              "type": "array",
+              "uniqueItems": true
+            },
+            "vlan_network": {
+              "$ref": "#/definitions/SlugId"
             }
           },
           "type": "object"

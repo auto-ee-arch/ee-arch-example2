@@ -8,6 +8,19 @@ The central and zonal controllers use the hardware kind `ecu`. Their names and w
 
 Select `net-eth-backbone` in Communication Topology. Under **Protocol & Timing Constraints**, follow VLAN 10 and queue 6 to `if-front-camera-stream`. Its 20 ms maximum latency is a declared requirement. The bandwidth budget accounts for 450 Mbps of peak camera traffic on each traversed link. Both CAN-FD buses declare 500 kbps arbitration and 5000 kbps data rates, with explicit 5 Mbps budgets.
 
+### Inspecting VLAN membership
+
+The Ethernet backbone defines each VID once. Select `net-eth-backbone` to see the members of each VLAN, then select `node-eth-switch` and open **Manage Ports…**. Both zonal ports share the same ADAS VLAN. The host uplink carries two more VLANs with tags.
+
+| Switch port | Destination | Untagged (PVID) | Tagged | Link allows |
+|---|---|---|---|---|
+| p0 | CCU | 10 ADAS | 20 Cockpit, 30 Diagnostics | 10, 20, 30 |
+| p1 | Front ZCU | 10 ADAS | — | 10 |
+| p2 | Rear ZCU | 10 ADAS | — | 10 |
+| p3 | Cockpit display | 20 Cockpit | — | 20 |
+
+The spare ports p4 and p5 have no membership. To provision one before wiring, choose the backbone in **VLAN Network** and select an existing PVID. Queue 6 remains a separate priority constraint for the camera stream.
+
 ## Architecture Highlights
 
 - **Central Compute + Zonal Topology**:

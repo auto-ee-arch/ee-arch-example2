@@ -44,6 +44,15 @@
         "ethernet": {
           "additionalProperties": false,
           "properties": {
+            "allowed_vlans": {
+              "items": {
+                "maximum": 4094,
+                "minimum": 1,
+                "type": "integer"
+              },
+              "type": "array",
+              "uniqueItems": true
+            },
             "queues": {
               "items": {
                 "additionalProperties": false,
@@ -61,27 +70,6 @@
                     "maximum": 4094,
                     "minimum": 1,
                     "type": "integer"
-                  }
-                },
-                "required": [
-                  "id"
-                ],
-                "type": "object"
-              },
-              "type": "array"
-            },
-            "vlans": {
-              "items": {
-                "additionalProperties": false,
-                "properties": {
-                  "id": {
-                    "maximum": 4094,
-                    "minimum": 1,
-                    "type": "integer"
-                  },
-                  "name": {
-                    "pattern": "\\S",
-                    "type": "string"
                   }
                 },
                 "required": [

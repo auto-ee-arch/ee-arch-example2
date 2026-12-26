@@ -21,6 +21,7 @@ nodes:
       - id: eth0
         name: ETH0
         technology: ethernet
+        ethernet: {pvid: 10}
         phy: 2.5GBASE-T1
         max_bandwidth_mbps: 2500.0
       - id: eth1
@@ -55,6 +56,7 @@ nodes:
       - id: eth0
         name: ETH0
         technology: ethernet
+        ethernet: {pvid: 10}
         phy: 2.5GBASE-T1
         max_bandwidth_mbps: 2500.0
       - id: can0

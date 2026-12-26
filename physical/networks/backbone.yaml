@@ -5,6 +5,8 @@ networks:
     ethernet:
       vlans:
         - {id: 10, name: ADAS}
+        - {id: 20, name: Cockpit}
+        - {id: 30, name: Diagnostics}
       queues:
         - {id: 6, name: Camera, vlan_id: 10}
     topology: switched
@@ -19,6 +21,7 @@ links:
     from_port: eth0
     to_node: node-eth-switch
     to_port: p0
+    ethernet: {allowed_vlans: [10, 20, 30]}
     network: net-eth-backbone
     max_bandwidth_mbps: 10000.0
     domain: domain-platform
@@ -29,6 +32,7 @@ links:
     from_port: eth0
     to_node: node-eth-switch
     to_port: p1
+    ethernet: {allowed_vlans: [10]}
     network: net-eth-backbone
     max_bandwidth_mbps: 2500.0
     domain: domain-platform
@@ -39,6 +43,7 @@ links:
     from_port: eth0
     to_node: node-eth-switch
     to_port: p2
+    ethernet: {allowed_vlans: [10]}
     network: net-eth-backbone
     max_bandwidth_mbps: 2500.0
     domain: domain-platform
@@ -49,6 +54,7 @@ links:
     from_port: eth0
     to_node: node-eth-switch
     to_port: p3
+    ethernet: {allowed_vlans: [20]}
     network: net-eth-backbone
     max_bandwidth_mbps: 1000.0
     domain: domain-cockpit

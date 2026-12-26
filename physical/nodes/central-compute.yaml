@@ -41,6 +41,7 @@ nodes:
       - id: eth0
         name: ETH0
         technology: ethernet
+        ethernet: {pvid: 10, tagged_vlans: [20, 30]}
         phy: 10GBASE-KR
         max_bandwidth_mbps: 10000.0
         description: Internal 10G host-to-switch uplink connecting CCU compute complex to the integrated Ethernet switch.
@@ -54,24 +55,28 @@ nodes:
       - id: p0
         name: HOST
         technology: ethernet
+        ethernet: {pvid: 10, tagged_vlans: [20, 30]}
         phy: 10GBASE-KR
         max_bandwidth_mbps: 10000.0
         description: Internal host uplink port to CCU compute complex.
       - id: p1
         name: P1
         technology: ethernet
+        ethernet: {pvid: 10}
         phy: 2.5GBASE-T1
         max_bandwidth_mbps: 2500.0
         description: Front ZCU zonal backbone port.
       - id: p2
         name: P2
         technology: ethernet
+        ethernet: {pvid: 10}
         phy: 2.5GBASE-T1
         max_bandwidth_mbps: 2500.0
         description: Rear ZCU zonal backbone port.
       - id: p3
         name: P3
         technology: ethernet
+        ethernet: {pvid: 20}
         phy: 1000BASE-T1
         max_bandwidth_mbps: 1000.0
         description: Panoramic Cockpit Display Ethernet port.
