@@ -1,7 +1,7 @@
 nodes:
   - id: node-zcu-front
     name: Front Zone Controller (ZCU-F)
-    kind: ecuontroller
+    kind: ecu
     domain: domain-platform
     voltage_v: 48.0
     power_draw:
@@ -35,7 +35,7 @@ nodes:
     description: Dual-fed 48V Front Zone Controller bridging Front CAN-FD and Front Camera Ethernet to the backbone while distributing 12V eFuse power.
   - id: node-zcu-rear
     name: Rear Zone Controller (ZCU-R)
-    kind: ecuontroller
+    kind: ecu
     domain: domain-platform
     voltage_v: 48.0
     power_draw:
