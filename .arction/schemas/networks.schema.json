@@ -27,6 +27,11 @@
           ]
         }
       ],
+      "dependencies": {
+        "to_port": [
+          "to_node"
+        ]
+      },
       "properties": {
         "description": {
           "description": "Optional description of the Link.",
@@ -35,6 +40,47 @@
         "domain": {
           "$ref": "#/definitions/SlugId",
           "description": "Domain ID this Link belongs to."
+        },
+        "ethernet": {
+          "additionalProperties": false,
+          "properties": {
+            "allowed_vlans": {
+              "items": {
+                "maximum": 4094,
+                "minimum": 1,
+                "type": "integer"
+              },
+              "type": "array",
+              "uniqueItems": true
+            },
+            "queues": {
+              "items": {
+                "additionalProperties": false,
+                "properties": {
+                  "id": {
+                    "maximum": 7,
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "name": {
+                    "pattern": "\\S",
+                    "type": "string"
+                  },
+                  "vlan_id": {
+                    "maximum": 4094,
+                    "minimum": 1,
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "id"
+                ],
+                "type": "object"
+              },
+              "type": "array"
+            }
+          },
+          "type": "object"
         },
         "from_node": {
           "$ref": "#/definitions/SlugId",
@@ -55,6 +101,7 @@
         "name": {
           "description": "Human-readable name of the Link.",
           "minLength": 1,
+          "pattern": "\\S",
           "type": "string"
         },
         "network": {
@@ -83,7 +130,49 @@
     },
     "Network": {
       "additionalProperties": false,
+      "dependencies": {
+        "can_fd": {
+          "properties": {
+            "technology": {
+              "pattern": "^[Cc][Aa][Nn][_-]?[Ff][Dd]$",
+              "type": "string"
+            }
+          },
+          "required": [
+            "technology"
+          ]
+        },
+        "ethernet": {
+          "properties": {
+            "technology": {
+              "pattern": "[Ee][Tt][Hh][Ee][Rr][Nn][Ee][Tt]|^[Ee][Tt][Hh]$",
+              "type": "string"
+            }
+          },
+          "required": [
+            "technology"
+          ]
+        }
+      },
       "properties": {
+        "can_fd": {
+          "additionalProperties": false,
+          "properties": {
+            "arbitration_bitrate_kbps": {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            "data_bitrate_kbps": {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            }
+          },
+          "required": [
+            "arbitration_bitrate_kbps",
+            "data_bitrate_kbps"
+          ],
+          "type": "object"
+        },
         "description": {
           "description": "Optional description of the Network.",
           "type": "string"
@@ -91,6 +180,59 @@
         "domain": {
           "$ref": "#/definitions/SlugId",
           "description": "Domain ID this Network belongs to."
+        },
+        "ethernet": {
+          "additionalProperties": false,
+          "properties": {
+            "queues": {
+              "items": {
+                "additionalProperties": false,
+                "properties": {
+                  "id": {
+                    "maximum": 7,
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "name": {
+                    "pattern": "\\S",
+                    "type": "string"
+                  },
+                  "vlan_id": {
+                    "maximum": 4094,
+                    "minimum": 1,
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "id"
+                ],
+                "type": "object"
+              },
+              "type": "array"
+            },
+            "vlans": {
+              "items": {
+                "additionalProperties": false,
+                "properties": {
+                  "id": {
+                    "maximum": 4094,
+                    "minimum": 1,
+                    "type": "integer"
+                  },
+                  "name": {
+                    "pattern": "\\S",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "id"
+                ],
+                "type": "object"
+              },
+              "type": "array"
+            }
+          },
+          "type": "object"
         },
         "id": {
           "$ref": "#/definitions/SlugId"
@@ -103,6 +245,7 @@
         "name": {
           "description": "Human-readable name of the Network.",
           "minLength": 1,
+          "pattern": "\\S",
           "type": "string"
         },
         "owner": {

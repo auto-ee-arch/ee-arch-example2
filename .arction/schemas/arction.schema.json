@@ -135,6 +135,7 @@
         "name": {
           "description": "Human-readable name of the Architecture Project.",
           "minLength": 1,
+          "pattern": "\\S",
           "type": "string"
         }
       },
@@ -285,6 +286,15 @@
         },
         "unallocated_function": {
           "description": "Severity override for validation rule 'unallocated_function'.",
+          "enum": [
+            "error",
+            "warning",
+            "off"
+          ],
+          "type": "string"
+        },
+        "unattached_network": {
+          "description": "Severity override for validation rule 'unattached_network'.",
           "enum": [
             "error",
             "warning",

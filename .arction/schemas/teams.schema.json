@@ -20,6 +20,7 @@
         "name": {
           "description": "Display name of the vehicle Domain.",
           "minLength": 1,
+          "pattern": "\\S",
           "type": "string"
         }
       },
@@ -47,9 +48,9 @@
           "type": "string"
         },
         "github_team": {
-          "description": "GitHub handle or team slug (e.g., '@org/adas') used for CODEOWNERS and PR notifications (must not contain whitespace or '#').",
+          "description": "GitHub user, team slug (e.g., '@org/adas'), or email used for CODEOWNERS and PR notifications.",
           "minLength": 1,
-          "pattern": "^[^\\s#]+$",
+          "pattern": "^(?:@?[A-Za-z0-9](?:[A-Za-z0-9._-]*[A-Za-z0-9])?(?:/[A-Za-z0-9](?:[A-Za-z0-9._-]*[A-Za-z0-9])?)?|[^\\s@#/]+@[^\\s@#/.]+(?:\\.[^\\s@#/.]+)+)$",
           "type": "string"
         },
         "id": {
@@ -58,6 +59,7 @@
         "name": {
           "description": "Display name of the Team.",
           "minLength": 1,
+          "pattern": "\\S",
           "type": "string"
         }
       },

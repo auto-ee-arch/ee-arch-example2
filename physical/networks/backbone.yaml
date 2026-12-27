@@ -2,6 +2,13 @@ networks:
   - id: net-eth-backbone
     name: Automotive Ethernet 10G Backbone
     technology: automotive_ethernet_10g
+    ethernet:
+      vlans:
+        - {id: 10, name: ADAS}
+        - {id: 20, name: Cockpit}
+        - {id: 30, name: Diagnostics}
+      queues:
+        - {id: 6, name: Camera, vlan_id: 10}
     topology: switched
     max_bandwidth_mbps: 10000.0
     domain: domain-platform
@@ -14,7 +21,7 @@ links:
     from_port: eth0
     to_node: node-eth-switch
     to_port: p0
-    network: net-eth-backbone
+    ethernet: {allowed_vlans: [10, 20, 30]}
     max_bandwidth_mbps: 10000.0
     domain: domain-platform
     description: Internal 10GBASE-KR host uplink connecting Central Compute Unit compute complex to its integrated Ethernet Switch.
@@ -24,7 +31,7 @@ links:
     from_port: eth0
     to_node: node-eth-switch
     to_port: p1
-    network: net-eth-backbone
+    ethernet: {allowed_vlans: [10]}
     max_bandwidth_mbps: 2500.0
     domain: domain-platform
     description: 2.5GBASE-T1 point-to-point zonal uplink from Front Zone Controller to the Central Ethernet Switch.
@@ -34,7 +41,7 @@ links:
     from_port: eth0
     to_node: node-eth-switch
     to_port: p2
-    network: net-eth-backbone
+    ethernet: {allowed_vlans: [10]}
     max_bandwidth_mbps: 2500.0
     domain: domain-platform
     description: 2.5GBASE-T1 point-to-point zonal uplink from Rear Zone Controller to the Central Ethernet Switch.
@@ -44,7 +51,7 @@ links:
     from_port: eth0
     to_node: node-eth-switch
     to_port: p3
-    network: net-eth-backbone
+    # Both access ports have PVID 20. No extra Link allowlist is needed.
     max_bandwidth_mbps: 1000.0
     domain: domain-cockpit
     description: 1000BASE-T1 point-to-point display video link between the Central Ethernet Switch and the Panoramic Cockpit Display.

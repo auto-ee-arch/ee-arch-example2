@@ -2,6 +2,7 @@ networks:
   - id: net-canfd-front
     name: Front Zone CAN-FD Bus
     technology: can_fd
+    can_fd: {arbitration_bitrate_kbps: 500, data_bitrate_kbps: 5000}
     topology: bus
     max_bandwidth_mbps: 5.0
     domain: domain-platform
@@ -11,6 +12,7 @@ networks:
   - id: net-canfd-rear
     name: Rear Zone CAN-FD Bus
     technology: can_fd
+    can_fd: {arbitration_bitrate_kbps: 500, data_bitrate_kbps: 5000}
     topology: bus
     max_bandwidth_mbps: 5.0
     domain: domain-platform

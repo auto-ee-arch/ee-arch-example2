@@ -17,6 +17,7 @@ nodes:
       - id: eth0
         name: ETH0
         technology: ethernet
+        ethernet: {pvid: 20}
         phy: 1000BASE-T1
         max_bandwidth_mbps: 1000.0
     description: Pillar-to-pillar instrument cluster and infotainment display driven over the Ethernet backbone.

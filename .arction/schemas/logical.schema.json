@@ -32,6 +32,72 @@
     },
     "Interface": {
       "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "signal"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "dependencies": {
+              "bandwidth_mbps": {
+                "properties": {
+                  "overhead_factor": false,
+                  "payload_bytes": false,
+                  "rate_hz": false
+                }
+              },
+              "overhead_factor": [
+                "payload_bytes",
+                "rate_hz"
+              ],
+              "payload_bytes": [
+                "rate_hz"
+              ],
+              "rate_hz": [
+                "payload_bytes"
+              ]
+            },
+            "properties": {
+              "avg_mbps": false,
+              "peak_mbps": false
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "service"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "dependencies": {
+              "bandwidth_mbps": {
+                "properties": {
+                  "avg_mbps": false,
+                  "peak_mbps": false
+                }
+              }
+            },
+            "properties": {
+              "overhead_factor": false,
+              "payload_bytes": false,
+              "rate_hz": false
+            }
+          }
+        }
+      ],
       "properties": {
         "avg_mbps": {
           "description": "Average bandwidth profile in megabits per second (Mbps) for Service Interfaces.",
@@ -51,7 +117,7 @@
           "type": "array"
         },
         "description": {
-          "description": "Optional interface contract description.",
+          "description": "Optional description of the Interface.",
           "type": "string"
         },
         "domain": {
@@ -69,9 +135,14 @@
           ],
           "type": "string"
         },
+        "max_latency_ms": {
+          "exclusiveMinimum": 0,
+          "type": "number"
+        },
         "name": {
           "description": "Human-readable name of the Interface.",
           "minLength": 1,
+          "pattern": "\\S",
           "type": "string"
         },
         "overhead_factor": {
@@ -93,6 +164,11 @@
           "minimum": 0.0,
           "type": "number"
         },
+        "priority": {
+          "maximum": 7,
+          "minimum": 0,
+          "type": "integer"
+        },
         "producer": {
           "$ref": "#/definitions/SlugId",
           "description": "Producer LogicalFunction ID (single source of truth)."
@@ -101,6 +177,11 @@
           "description": "Signal transmission frequency in hertz (Hz).",
           "minimum": 0.0,
           "type": "number"
+        },
+        "vlan_id": {
+          "maximum": 4094,
+          "minimum": 1,
+          "type": "integer"
         }
       },
       "required": [
@@ -131,6 +212,7 @@
         "name": {
           "description": "Human-readable name of the LogicalFunction.",
           "minLength": 1,
+          "pattern": "\\S",
           "type": "string"
         },
         "owner": {
